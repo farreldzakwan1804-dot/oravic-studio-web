@@ -180,6 +180,12 @@ body { min-height: 100vh; position: relative; }
   background: linear-gradient(160deg, #161616, #050505);
 }
 
+.pembungkus_services{
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+}
+
 /* Services: align-left */
 .services {
   margin-top: 24px;
@@ -189,10 +195,34 @@ body { min-height: 100vh; position: relative; }
   gap: 12px;
   text-align: left;
 }
-.svc-btn {
+
+.teks_services{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   text-align: left;
-  width: 100%;
-  max-width: 280px;
+  margin-left: 30px;
+}
+
+.about-meta1 {
+    color: var(--accent);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.55;
+    margin-top: 30px;
+  }
+
+.about-meta2 {
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.55;
+    margin-top: -14px;
+  }
+
+.svc-btn {
+  text-align: center;
+  width: 320px;
+  max-width: 480px;
   padding: 14px 20px;
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -476,6 +506,12 @@ input:focus, textarea:focus { outline: none; border-color: rgba(255,255,255,0.4)
     grid-template-columns: 1fr;
     grid-auto-rows: auto;
   }
+  .pembungkus_services{flex-direction: column;}
+  .svc-btn{width: 100%;}
+  .teks_services{order: -1; margin-left: 3px;}
+  .about-meta1{font-size: 0.85rem; font-weight: 600;}
+  .about-meta2{font-size: 0.7rem; margin-top: -7px;}
+  .work-item{top: 35%; left: 35%; aspect-ratio: 4 / 5; height: 145px; max-height: 145px;}
   .card { min-height: auto; }
   .enterprise-card { margin-left: 0; margin-top: 16px; }
   .modal-overlay { align-items: flex-start; }
@@ -710,7 +746,7 @@ input[type="checkbox"]:disabled {
   .about-text {
     display: flex;
     flex-direction: column;
-    gap:16px;
+    gap:6px;
 
   }
   
@@ -718,7 +754,7 @@ input[type="checkbox"]:disabled {
     color: #e5e5e5;
     font-size: 0.92rem;
     line-height: 1.6;
-    margin: 30px auto 35px auto;
+    margin: 30px auto 35px 0;
   }
   
   .about-lead strong {
@@ -731,21 +767,6 @@ input[type="checkbox"]:disabled {
     font-size: 0.92rem;
     line-height: 1.55;
     margin-top: -50px;
-  }
-
-  .about-meta1 {
-    color: var(--accent);
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1.55;
-    margin-top: 30px;
-  }
-
-  .about-meta2 {
-    color: var(--muted);
-    font-size: 0.82rem;
-    line-height: 1.55;
-    margin-top: -14px;
   }
   
   .about-meta span {
@@ -854,7 +875,7 @@ input[type="checkbox"]:disabled {
   background: #141414;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 16px;
-  padding: 10px;
+  padding: 7px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
