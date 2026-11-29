@@ -20,43 +20,50 @@
 
   <!-- INTRO -->
   <section class="intro" id="intro">
-    <div class="intro-text" id="introText">Welcome to</div>
+    <div class="intro-text" id="introText">SELAMAT DATANG DI</div>
   </section>
 
   <!-- MAIN -->
   <main class="main hidden" id="main">
     <header class="brand">
       <span class="brand-mark">DAZOREC</span>
-      <span class="brand-sub">STUDIO</span>
+      <span class="brand-sub">.SITE</span>
     </header>
 
     <section class="bento">
       <!-- Left -->
 <article class="card card-side fade-card">
-<h2 class="card-title">About Us</h2>
+<h2 class="card-title">Tentang Kami</h2>
 
 <div class="about-short">
-  <p class="about-lead">
-    <strong>Dazorec Studio</strong> adalah studio kreatif independen yang merancang identitas visual.
-  </p>
-  <p class="about-meta">
-    Didirikan 22 Feb 2026
-  </p>
+  <div class="about-text">
+    <p class="about-lead">
+     <strong>Dazorec</strong> hadir sebagai agensi kreatif untuk merancang berbagai kebutuhan visual, mulai dari logo, maskot, poster, dan lain lain.</p>
+    </p>
+    <p class="about-meta">
+    ​Cocok untuk bisnis, UMKM, brand, startup, developer, kreator, media, tim, komunitas, organisasi, lembaga, event, hingga proyek personal.
+    </p>
+    <p class="about-meta1">
+      Di web ini, Anda tidak perlu login email untuk memesan layanan kami!</p>
+    <p class="about-meta2">
+      Cukup isi form pemesanan lalu klik Kirim Pesanan, maka anda akan diarahkan ke Whatsapp Dazorec untuk pengiriman form.</p>
+  </div>
 </article>
       <!-- Center (main) -->
       <article class="card card-main fade-card">
-        <h2 class="card-title">Our Services</h2>
+        <h2 class="card-title">LAYANAN KAMI</h2>
         <div class="services">
-          <button class="svc-btn" data-service="logo">Logo Design</button>
-          <button class="svc-btn" data-service="mascot">Mascot Design</button>
-          <button class="svc-btn" id="webBtn" data-service="web">Website Creation</button>
+          <button class="svc-btn" data-service="logo">Desain Logo</button>
+          <button class="svc-btn" data-service="mascot">Desain Mascot</button>
+          <button class="svc-btn" id="webBtn" data-service="web">Bikin Website</button>
+          <button class="svc-btn" data-service="lain">Layanan Lain</button>
         </div>
       </article>
 
       <!-- Right -->
 <article class="card card-side fade-card">
   <div class="works-header">
-    <h2 class="card-title">Our Works</h2>
+    <h2 class="card-title">KARYA KAMI</h2>
     <div class="works-nav">
       <span class="works-counter" id="worksCounter" aria-live="polite"></span>
       <button class="work-arrow" id="prevWork" aria-label="Karya Sebelumnya">&#8592;</button>
@@ -205,7 +212,7 @@
 
     </section>
 
-    <footer class="foot">© 2026 Dazorec Studio</footer>
+    <footer class="foot">© 2026 Dazorec</footer>
   </main> 
 
   <!-- MODAL: Logo Design Order -->
@@ -244,15 +251,24 @@
         <!-- Inputs -->
         <div class="field">
           <label class="input-label" for="logoName">Nama untuk logo</label>
-          <input type="text" id="logoName" name="logoName" placeholder="cth. Dazorec" required />
+          <input type="text" id="logoName" name="nameLogo" placeholder="cth. Dazorec" required />
+          <label class="checkbox-label" style="margin-top: 5px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+            <input type="checkbox" id="noIdea" /> Belum ada ide
+        </label>
         </div>
         <div class="field">
           <label class="input-label" for="baseShape">Bentuk dasar</label>
-          <input type="text" id="baseShape" name="baseShape" placeholder="cth. perisai, lingkaran, hexagon" required/>
+          <input type="text" id="baseShape" name="shapeLogo" placeholder="cth. perisai, lingkaran, hexagon" required/>
+          <label class="checkbox-label" style="margin-top: 5px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+            <input type="checkbox" id="noIdeaShape" /> Belum ada ide
+        </label>
         </div>
         <div class="field">
           <label class="input-label" for="baseColor">Warna dasar</label>
-          <input type="text" id="baseColor" name="baseColor" placeholder="cth. hitam oranye, biru putih" required/>
+          <input type="text" id="baseColor" name="colorLogo" placeholder="cth. hitam oranye, biru putih" required/>
+          <label class="checkbox-label" style="margin-top: 5px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+            <input type="checkbox" id="noIdeaColor" /> Belum ada ide
+        </label>
         </div>
         <div class="field">
           <label class="input-label" for="notes">Catatan tambahan (Opsional)</label>
@@ -341,7 +357,7 @@
 <!-- Deskripsi Maskot -->
 <div class="field">
   <label class="input-label" for="notesMascot">Deskripsi Maskot</label>
-  <textarea id="notesMascot" name="notes" rows="3" placeholder="cth. Paus Orca bertubuh manusia dengan warna hitam oranye"></textarea>
+  <textarea id="notesMascot" name="notes" rows="3" placeholder="cth. bentuk belah ketupat bertubuh manusia dengan warna hitam oranye..."></textarea>
   <!-- Checkbox khusus untuk deskripsi -->
   <label class="checkbox-label" style="margin-top: 5px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
       <input type="checkbox" id="noIdeaNotes" /> Belum ada ide
@@ -450,6 +466,52 @@
 
 <!-- Elemen Notifikasi Toast -->
 <div class="toast" id="toast" aria-hidden="true">Layanan ini akan segera tersedia</div>
+
+<!-- MODAL LAYANAN LAINNYA-->
+<div class="modal-overlay" id="lainModal" aria-hidden="true">
+  <div class="modal" id="lainModalContent" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="0">
+    <button class="modal-close" id="modalLainClose" aria-label="Tutup">&times;</button>
+    <h2 id="modalTitle" class="modal-title">Layanan Dazorec Lainnya</h2>
+
+    <ul class="dazorec-extra-list">
+      <li class="dazorec-extra-item">
+        <span class="dazorec-extra-bullet" aria-hidden="true"></span>
+        <div class="dazorec-extra-content">
+          <strong class="dazorec-extra-name">Desain Poster</strong>
+          <span class="dazorec-extra-desc">Poster event, promo, rilis produk, dan konten kampanye visual.</span>
+        </div>
+      </li>
+    
+      <li class="dazorec-extra-item">
+        <span class="dazorec-extra-bullet" aria-hidden="true"></span>
+        <div class="dazorec-extra-content">
+          <strong class="dazorec-extra-name">Desain Banner</strong>
+          <span class="dazorec-extra-desc">Banner media sosial, header kanal, promosi digital, dan kebutuhan cetak.</span>
+        </div>
+      </li>
+    
+      <li class="dazorec-extra-item">
+        <span class="dazorec-extra-bullet" aria-hidden="true"></span>
+        <div class="dazorec-extra-content">
+          <strong class="dazorec-extra-name">Animasi Logo</strong>
+          <span class="dazorec-extra-desc">Gerakan logo halus dan berkarakter untuk intro, identitas, maupun brand showcase.</span>
+        </div>
+      </li>
+    
+      <li class="dazorec-extra-item">
+        <span class="dazorec-extra-bullet" aria-hidden="true"></span>
+        <div class="dazorec-extra-content">
+          <strong class="dazorec-extra-name">Animasi Poster</strong>
+          <span class="dazorec-extra-desc">Poster statis yang dihidupkan dengan motion dinamis agar lebih menarik perhatian.</span>
+        </div>
+      </li>
+    </ul>
+    <label class="input-label" for="logoName">  </label>
+    <label class="input-label" for="pesanInput">Kebutuhan anda: </label>
+    <input type="text" id="pesanInput" placeholder="Ketik kebutuhan Anda, cth. Animasi Logo" />
+    <button type="button" class="submit-btn" id="kirimWaBtn">Kirim ke WA</button>
+  </div>
+</div>
 
   <script src="script.js"></script>
 </body>

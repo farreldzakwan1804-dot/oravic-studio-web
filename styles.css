@@ -5,7 +5,7 @@
   --gray: #1a1a1a;
   --gray-2: #242424;
   --line: rgba(255, 255, 255, 0.08);
-  --accent: #e8e8e8;
+  --accent: #ff7200;
   --radius: 22px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -116,14 +116,13 @@ body { min-height: 100vh; position: relative; }
   letter-spacing: 0.18em;
 }
 .brand-mark { font-weight: 800; font-size: 1.1rem; color:#ff7000; }
-.brand-sub { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.3em; }
+.brand-sub { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.3em; margin-left: -5px; }
 
 .bento {
   flex: 1;
-  display: grid;
-  grid-template-columns: 1fr 1.4fr 2fr;
-  gap: clamp(14px, 2vw, 24px);
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 } 
 
 .card {
@@ -133,7 +132,7 @@ body { min-height: 100vh; position: relative; }
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: clamp(20px, 3vw, 34px);
-  min-height: 340px;
+  min-height: 0px;
   overflow: hidden;
   transition: transform 0.4s var(--ease), border-color 0.4s var(--ease);
 }
@@ -144,7 +143,7 @@ body { min-height: 100vh; position: relative; }
   background: linear-gradient(120deg, transparent, rgba(255,255,255,0.05), transparent);
   transform: translateX(-100%);
 }
-.card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.18); }
+.card:hover { transform: translateY(-4px); border-color: #ff730076; }
 .card:hover::before {
   animation: shineSwipe 0.5s ease forwards;
 }
@@ -216,7 +215,7 @@ body { min-height: 100vh; position: relative; }
   transition: opacity 0.3s, transform 0.3s;
 }
 .svc-btn:hover {
-  background: #fff;
+  background: #ff730076;
   color: #000;
   transform: translateX(6px);
 }
@@ -283,7 +282,7 @@ body { min-height: 100vh; position: relative; }
   font-size: 1.6rem; line-height: 1; cursor: pointer;
   transition: color 0.2s;
 }
-.modal-close:hover { color: #fff; }
+.modal-close:hover { color: #ff730076; }
 
 .modal::-webkit-scrollbar {
   display: none;
@@ -347,6 +346,8 @@ input[type="text"], textarea {
   font-size: 0.95rem;
   transition: border-color 0.25s;
   resize: vertical;
+  margin-top: 5px;
+  margin-bottom: 5px;
 }
 input::placeholder, textarea::placeholder { color: #555; }
 input:focus, textarea:focus { outline: none; border-color: rgba(255,255,255,0.4); }
@@ -354,10 +355,10 @@ input:focus, textarea:focus { outline: none; border-color: rgba(255,255,255,0.4)
 .submit-btn {
   width: 100%;
   padding: 14px;
-  margin-top: 6px;
+  margin-top: 9px;
   border: none;
   border-radius: 14px;
-  background: #fff;
+  background: #ff7200;
   color: #000;
   font-family: inherit;
   font-size: 1rem;
@@ -373,7 +374,7 @@ input:focus, textarea:focus { outline: none; border-color: rgba(255,255,255,0.4)
   position: absolute;
   width: min(360px, 92vw);
   background: linear-gradient(160deg, #1c1c1c, #060606);
-  border: 1px solid rgba(255,255,255,0.2);
+  border: 1px solid #ff730076;
   border-radius: 20px;
   z-index: 100;
   padding: 24px;
@@ -456,7 +457,7 @@ input:focus, textarea:focus { outline: none; border-color: rgba(255,255,255,0.4)
   background: linear-gradient(135deg, #272727, #0f0f0f);
   color: #fff;
   padding: 12px 24px;
-  border: 1px solid #55555593;
+  border: 1px solid #ff730076;
   border-radius: 16px;
   opacity: 0;
   transition: all 0.3s ease;
@@ -476,7 +477,6 @@ input:focus, textarea:focus { outline: none; border-color: rgba(255,255,255,0.4)
     grid-auto-rows: auto;
   }
   .card { min-height: auto; }
-  .card-main { order: -1; }
   .enterprise-card { margin-left: 0; margin-top: 16px; }
   .modal-overlay { align-items: flex-start; }
   .modal { margin-top: 20px; }
@@ -498,19 +498,19 @@ input[type="checkbox"] {
 }
 
 input[type="checkbox"]:checked { 
-  border-color: #ffffff;
+  border-color: #ff7200;
 }
 
 input[type="checkbox"]:checked::after {
   content: "";
   width: 8px;        
   height: 8px;          
-  background-color: #ffffff;
+  background-color: #ff7200;
   border-radius: 50%;
 }
 
 input[type="checkbox"]:hover {
-  border-color: #ffffff;
+  border-color: #ff7200;
 }
 
 input[type="checkbox"]:disabled {
@@ -573,7 +573,7 @@ input[type="checkbox"]:disabled {
 
 /* Tampilan Saat Checkbox Dicentang / Aktif */
 .grid-box:has(input[type="checkbox"]:checked) {
-  border-color: #ffffff;   
+  border-color: #ff7200;   
   background-color: #262626;
 }
 
@@ -703,9 +703,15 @@ input[type="checkbox"]:disabled {
    .about-short {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     height: calc(100% - 36px);
     gap: 16px;
+  }
+
+  .about-text {
+    display: flex;
+    flex-direction: column;
+    gap:16px;
+
   }
   
   .about-lead {
@@ -716,220 +722,36 @@ input[type="checkbox"]:disabled {
   }
   
   .about-lead strong {
-    color: #ffffff;
+    color: var(--accent);
     font-weight: 600;
   }
   
   .about-meta {
-    color: #7a7a7a;
+    color: #e7e7e7;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    margin-top: -50px;
+  }
+
+  .about-meta1 {
+    color: var(--accent);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.55;
+    margin-top: 30px;
+  }
+
+  .about-meta2 {
+    color: var(--muted);
     font-size: 0.82rem;
     line-height: 1.55;
-    margin: 0;
+    margin-top: -14px;
   }
   
   .about-meta span {
     color: #b5b5b5;
   }
   
-  .read-more-btn {
-    margin-top: auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    padding: 12px 16px;
-    background-color: #141414;
-    border: 1px solid #262626;
-    border-radius: 12px;
-    color: #f0f0f0;
-    font-family: inherit;
-    font-size: 0.85rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.25s ease;
-  }
-  
-  .read-more-btn:hover {
-    background-color: #ffffff;
-    color: #0a0a0a;
-    border-color: #ffffff;
-  }
-  
-  .read-more-btn .arrow {
-    transition: transform 0.25s ease;
-  }
-  
-  .read-more-btn:hover .arrow {
-    transform: translateX(4px);
-  }
-  
-  /* =========================================
-     ABOUT US FULL PAGE (MONOCHROME BENTO GRID)
-     ========================================= */
-  .hidden {
-    display: none !important;
-  }
-  
-  .about-full-view {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 40px 24px 64px;
-    color: #f5f5f5;
-    animation: fadeUp 0.4s ease forwards;
-  }
-  
-  .about-topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 32px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid #1e1e1e;
-  }
-  
-  .back-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: #111111;
-    border: 1px solid #262626;
-    color: #e0e0e0;
-    padding: 10px 18px;
-    border-radius: 999px;
-    font-family: inherit;
-    font-size: 0.85rem;
-    cursor: pointer;
-    transition: all 0.25s ease;
-  }
-  
-  .back-btn:hover {
-    background: #ffffff;
-    color: #000000;
-    border-color: #ffffff;
-  }
-  
-  .brand-mini {
-    font-size: 0.9rem;
-    letter-spacing: 0.15em;
-  }
-  
-  /* Grid System */
-  .about-bento-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-  }
-  
-  .bento-box {
-    background-color: #0f0f0f;
-    border: 1px solid #1f1f1f;
-    border-radius: 20px;
-    padding: 28px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: border-color 0.3s ease, transform 0.3s ease;
-  }
-  
-  .bento-box:hover {
-    border-color: #3d3d3d;
-    transform: translateY(-2px);
-  }
-  
-  .span-2 {
-    grid-column: span 2;
-  }
-  
-  .span-3 {
-    grid-column: span 3;
-  }
-  
-  .box-tag {
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    color: #666666;
-    text-transform: uppercase;
-    margin-bottom: 14px;
-    display: block;
-  }
-  
-  .hero-headline {
-    font-size: 1.75rem;
-    font-weight: 700;
-    line-height: 1.25;
-    color: #ffffff;
-    margin: 0 0 14px 0;
-  }
-  
-  .box-heading {
-    font-size: 1.15rem;
-    font-weight: 600;
-    color: #ffffff;
-    margin: 0 0 12px 0;
-  }
-  
-  .box-desc {
-    font-size: 0.9rem;
-    line-height: 1.65;
-    color: #8e8e8e;
-    margin: 0;
-  }
-  
-  .box-desc strong {
-    color: #e5e5e5;
-  }
-  
-  .stat-box {
-    background: linear-gradient(145deg, #141414, #0a0a0a);
-  }
-  
-  .stat-number {
-    font-size: 2.2rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: #ffffff;
-    margin: 8px 0 12px;
-  }
-  
-  .mono-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  
-  .mono-list li {
-    font-size: 0.85rem;
-    line-height: 1.5;
-    color: #8e8e8e;
-    padding-left: 14px;
-    border-left: 2px solid #333333;
-  }
-  
-  .mono-list li strong {
-    color: #e0e0e0;
-  }
-  
-  .quote-box {
-    background-color: #121212;
-    border-color: #262626;
-  }
-  
-  .founder-quote {
-    font-size: 1.05rem;
-    font-style: italic;
-    line-height: 1.65;
-    color: #d4d4d4;
-    margin: 0 0 14px 0;
-  }
-  
-  .quote-author {
-    font-size: 0.82rem;
-    color: #737373;
-    letter-spacing: 0.04em;
-  }
   
   @keyframes fadeUp {
     from {
@@ -1161,4 +983,67 @@ input[type="checkbox"]:disabled {
   -webkit-user-select: none;
   user-select: none;
   -webkit-user-drag: none;
+}
+
+.dazorec-extra-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dazorec-extra-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 5px;
+  background: #18181b;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 12px 14px;
+  transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.dazorec-extra-item:hover {
+  border-color: rgba(255, 122, 26, 0.45);
+  background: #1d1d21;
+  transform: translateY(-1px);
+}
+
+.dazorec-extra-bullet {
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: #ff7a1a;
+  box-shadow: 0 0 10px rgba(255, 122, 26, 0.55);
+  flex-shrink: 0;
+}
+
+.dazorec-extra-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 10px;
+  min-width: 0;
+}
+
+.dazorec-extra-name {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.dazorec-extra-desc {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #b3b3b3;
+}
+
+@media (max-width: 640px) {
+  .dazorec-extra-list {
+    grid-template-columns: 1fr;
+  }
 }

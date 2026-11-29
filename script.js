@@ -7,8 +7,8 @@
   const cards = document.querySelectorAll(".fade-card");
 
   const SEQ = [
-    { text: "Welcome to", hold: 900 },
-    { text: "DAZOREC", hold: 900 },
+    { text: "Welcome to", hold: 700 },
+    { text: "DAZOREC", hold: 700 },
   ];
 
   function showIntroText(item) { 
@@ -56,7 +56,9 @@
 
   // ---------- Modal ----------
   const logoModal = document.getElementById("logoModal");
+  const lainModal = document.getElementById("lainModal");
   const MascotModal = document.getElementById("MascotModal");
+  const lainModalContent = document.getElementById("lainModalContent");
   const mascotModalContent = document.getElementById("mascotModalContent");
   const modalClose = document.getElementById("modalClose");
   const webBtn = document.getElementById("webBtn");
@@ -111,11 +113,29 @@ function closeMascotModal() {
     }
 }
 
+function openLainModal() {
+  if (lainModal) {
+      lainModal.classList.add("open");
+      lainModal.setAttribute("aria-hidden", "false");
+      if (lainModalContent) {
+          lainModalContent.focus();
+      }
+  }
+}
+function closeLainModal() {
+  if (lainModal) {
+      lainModal.classList.remove("open");
+      lainModal.setAttribute("aria-hidden", "true");
+  }
+}
+
   document.querySelectorAll(".svc-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       if (btn.dataset.service === "logo"){ openModal();
       } else if (btn.dataset.service === "mascot") {
         openMascotModal();
+      } else if (btn.dataset.service === "lain") {
+        openLainModal();
       } else { showToast("Layanan ini akan segera tersedia.");}
     });
   });
@@ -140,6 +160,21 @@ if (MascotModal) {
     });
 }
 
+// Sesuaikan ID tombol close di HTML Anda (misal: modalMascotClose atau strClose)
+const modalLainClose = document.getElementById("modalLainClose"); 
+if (modalLainClose) {
+    modalLainClose.addEventListener("click", closeLainModal);
+}
+
+// Menutup modal jika area luar/overlay diklik
+if (lainModal) {
+    lainModal.addEventListener("click", (e) => {
+        if (e.target === lainModal) {
+            closeLainModal();
+        }
+    });
+}
+
   // Mengambil elemen modal menggunakan ID baru yang khusus untuk konten
 const modalContent = document.getElementById('logoModalContent');
 
@@ -153,6 +188,20 @@ if (modalContent) {
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       modalContent.scrollBy({ top: -scrollStep, behavior: 'smooth' });
+    }
+  });
+}
+
+if (lainModalContent) {
+  lainModalContent.addEventListener('keydown', function(e) {
+    const scrollStep = 60; // Besar kecilnya jarak lompatan scroll
+    
+    if (e.key === 'ArrowDown') {
+      e.preventDefault(); // Mencegah halaman utama ikut bergeser
+      lainModalContent.scrollBy({ top: scrollStep, behavior: 'smooth' });
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      lainModalContent.scrollBy({ top: -scrollStep, behavior: 'smooth' });
     }
   });
 }
@@ -234,6 +283,55 @@ if (mascotModalContent) {
     starterCard.setAttribute("aria-hidden", "true");
   });
  const phoneNumber = "6285725049462";
+
+ // 1. Logika untuk Checkbox Nama Logo
+const checkboxLogo = document.getElementById('noIdea');
+const nameOfLogo = document.getElementById('logoName');
+
+if (checkboxLogo && nameOfLogo) {
+    checkboxLogo.addEventListener('change', function() {
+        if (this.checked) {
+            nameOfLogo.value = "Belum ada ide";
+            nameOfLogo.disabled = true;    
+        } else {
+            nameOfLogo.value = "";            
+            nameOfLogo.disabled = false;      
+        }
+    });
+}
+
+// 2. Logika untuk Checkbox Bentuk Logo
+const checkboxShapeLogo = document.getElementById('noIdeaShape');
+const shapeOfLogo = document.getElementById('baseShape');
+
+if (checkboxShapeLogo && shapeOfLogo) {
+    checkboxShapeLogo.addEventListener('change', function() {
+        if (this.checked) {
+            shapeOfLogo.value = "Belum ada ide";
+            shapeOfLogo.disabled = true;    
+        } else {
+            shapeOfLogo.value = "";            
+            shapeOfLogo.disabled = false;      
+        }
+    });
+}
+
+// 3. Logika untuk Checkbox Warna Logo
+const checkboxColorLogo = document.getElementById('noIdeaColor');
+const colorOfLogo = document.getElementById('baseColor');
+
+if (checkboxColorLogo && colorOfLogo) {
+    checkboxColorLogo.addEventListener('change', function() {
+        if (this.checked) {
+            colorOfLogo.value = "Belum ada ide";
+            colorOfLogo.disabled = true;    
+        } else {
+            colorOfLogo.value = "";            
+            colorOfLogo.disabled = false;      
+        }
+    });
+}
+
   document.getElementById('orderForm').addEventListener('submit', function(e) {
     e.preventDefault();
     const checkedLogo = document.querySelector('input[name="logotype"]:checked');
@@ -246,10 +344,14 @@ if (mascotModalContent) {
     const packageElement = document.querySelector('input[name="package"]:checked');
     const packageName = packageElement ? packageElement.closest('label').querySelector('span').innerText.split('\n')[0] : '-';
 
-    const logoName = document.getElementById('logoName').value.trim();
-    const baseShape = document.getElementById('baseShape').value.trim();
-    const baseColor = document.getElementById('baseColor').value.trim();
-    const notes = document.getElementById('notes').value.trim();
+    let logoNameInput = document.getElementById('logoName').value.trim();
+    let baseShapeInput = document.getElementById('baseShape').value.trim();
+    let baseColorInput = document.getElementById('baseColor').value.trim();
+    const notes = document.getElementById('notes').value.trim();  
+    const noIdea = document.getElementById('noIdea').checked;
+    let logoName = noIdea ? "Belum ada ide" : (logoNameInput || '-');
+    let baseShape = noIdeaShape ? "Belum ada ide" : (baseShapeInput || '-');
+    let baseColor = noIdeaColor ? "Belum ada ide" : (baseColorInput || '-');
 
     const phoneNo = "6281234567890"; 
 
@@ -258,9 +360,9 @@ if (mascotModalContent) {
 *--- DATA PESANAN ---*
 - *Jenis Logo:* ${logotype}
 - *Paket:* ${packageName}
-- *Nama untuk Logo:* ${logoName || '-'}
-- *Bentuk Dasar:* ${baseShape || '-'}
-- *Warna Dasar:* ${baseColor || '-'}
+- *Nama untuk Logo:* ${logoNameInput || '-'}
+- *Bentuk Dasar:* ${baseShapeInput || '-'}
+- *Warna Dasar:* ${baseColorInput || '-'}
 - *Catatan Tambahan:* ${notes || '-'}
 
 Mohon informasi selanjutnya. Terima kasih!`;
@@ -274,7 +376,7 @@ Mohon informasi selanjutnya. Terima kasih!`;
 
 // 1. Logika untuk Checkbox Nama Maskot
 const checkboxName = document.getElementById('noIdeaName');
-const inputLogoName = document.getElementById('logoName');
+const inputLogoName = document.getElementById('mascotName');
 
 if (checkboxName && inputLogoName) {
     checkboxName.addEventListener('change', function() {
@@ -290,7 +392,7 @@ if (checkboxName && inputLogoName) {
 
 // 2. Logika untuk Checkbox Deskripsi Maskot
 const checkboxNotes = document.getElementById('noIdeaNotes');
-const textareaNotes = document.getElementById('notes');
+const textareaNotes = document.getElementById('notesMascot');
 
 if (checkboxNotes && textareaNotes) {
     checkboxNotes.addEventListener('change', function() {
@@ -312,12 +414,12 @@ document.getElementById('orderMascotForm').addEventListener('submit', function(e
   const mascotType = mascotTypeEl ? mascotTypeEl.parentElement.textContent.trim() : '-';
 
   // 2. Ambil Nama Maskot & Ceklis "Belum ada ide"
-  const mascotNameInput = document.getElementById('mascotName').value.trim();
+  let mascotNameInput = document.getElementById('mascotName').value.trim();
   const noIdeaName = document.getElementById('noIdeaName').checked;
   let mascotName = noIdeaName ? "Belum ada ide" : (mascotNameInput || '-');
 
   // 3. Ambil Deskripsi Maskot & Ceklis "Belum ada ide"
-  const notesInput = document.getElementById('notesMascot').value.trim();
+  let notesInput = document.getElementById('notesMascot').value.trim();
   const noIdeaNotes = document.getElementById('noIdeaNotes').checked;
   let notes = noIdeaNotes ? "Belum ada ide" : (notesInput || '-');
 
@@ -366,6 +468,32 @@ document.getElementById('orderMascotForm').addEventListener('submit', function(e
   // Buka link WhatsApp
   const waURL = `https://wa.me/${phoneNumber}?text=${message}`;
   window.open(waURL, '_blank');
+});
+
+const PREFIX_PESAN = "Halo Dazorec, saya ingin memesan ";
+
+const inputPesan = document.getElementById("pesanInput");
+const tombolKirim = document.getElementById("kirimWaBtn");
+
+function kirimKeWhatsApp() {
+  const teks = inputPesan.value.trim();
+
+  if (!teks) {
+    inputPesan.focus();
+    return;
+  }
+
+  const pesanLengkap = `${PREFIX_PESAN}${teks}`;
+  const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(pesanLengkap)}`;
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+
+tombolKirim.addEventListener("click", kirimKeWhatsApp);
+
+inputPesan.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    kirimKeWhatsApp();
+  }
 });
 
 
