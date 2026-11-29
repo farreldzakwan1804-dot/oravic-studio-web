@@ -245,7 +245,7 @@ body { min-height: 100vh; position: relative; }
   transition: opacity 0.3s, transform 0.3s;
 }
 .svc-btn:hover {
-  background: #ff730076;
+  background: #ff7300;
   color: #000;
   transform: translateX(6px);
 }
