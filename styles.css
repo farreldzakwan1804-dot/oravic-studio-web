@@ -204,6 +204,87 @@ body { min-height: 100vh; position: relative; }
   margin-left: 30px;
 }
 
+.dz-flow {
+  --flow-gap: 8px; /* Ubah jarak antar item cukup dari satu angka ini */
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  margin-top: -10px;
+  padding: 6px;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.dz-flow-track {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  width: max-content;
+}
+
+.dz-flow-group {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--flow-gap) 0 0; /* Menyamakan jarak ujung grup dengan gap item */
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--flow-gap);
+  flex-shrink: 0;
+}
+
+/* Desktop: tampil statis, duplikat disembunyikan */
+.dz-flow-clone {
+  display: none;
+}
+
+.dz-flow-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: #1d1d1d;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.dz-flow-step.simpel{display: none;}
+
+.dz-flow-step::after {
+  content: "›";
+  margin-left: 4px;
+  color: rgba(255, 122, 26, 0.55);
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+/* Di desktop, hilangkan tanda panah di item paling terakhir */
+@media (min-width: 769px) {
+  .dz-flow-group:not(.dz-flow-clone) .dz-flow-step:last-child::after {
+    display: none;
+  }
+}
+
+.dz-flow-num {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ff7a1a;
+  background: rgba(255, 122, 26, 0.14);
+  padding: 2px 5px;
+  border-radius: 5px;
+}
+
+.dz-flow-label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #e8e8e8;
+}
+
 .about-meta1 {
     color: var(--accent);
     font-size: 1rem;
@@ -510,13 +591,43 @@ input:focus, textarea:focus { outline: none; border-color: rgba(255,255,255,0.4)
   .svc-btn{width: 100%;}
   .teks_services{order: -1; margin-left: 3px;}
   .about-meta1{font-size: 0.85rem; font-weight: 600;}
-  .about-meta2{font-size: 0.7rem; margin-top: -7px;}
+  .about-meta2{font-size: 0.7rem; margin-top: -7px; order: 2;}
   .work-item{top: 35%; left: 35%; aspect-ratio: 4 / 5; height: 145px; max-height: 145px;}
   .card { min-height: auto; }
   .enterprise-card { margin-left: 0; margin-top: 16px; }
   .modal-overlay { align-items: flex-start; }
   .modal { margin-top: 20px; }
+  .about-lead, .about-meta{ font-size: 0.65rem;}
+
+  .dz-flow-step.simpel{display: flex;}
+
+  .dz-flow-clone {
+    display: flex;
+  }
+
+  .dz-flow{order: 1;}
+
+  .dz-flow-group {
+    will-change: transform;
+    animation: dz-flow-scroll 20s linear infinite;
+  }
+
+  .dz-flow:hover .dz-flow-group,
+  .dz-flow:active .dz-flow-group {
+    animation-play-state: paused;
+  }
 }
+
+@keyframes dz-flow-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+
 
 input[type="checkbox"] {
   appearance: none;         
@@ -746,7 +857,7 @@ input[type="checkbox"]:disabled {
   .about-text {
     display: flex;
     flex-direction: column;
-    gap:6px;
+    gap:12px;
 
   }
   
@@ -789,9 +900,6 @@ input[type="checkbox"]:disabled {
   @media (max-width: 860px) {
     .about-bento-grid {
       grid-template-columns: 1fr;
-    }
-    .span-2, .span-3 {
-      grid-column: span 1;
     }
     .hero-headline {
       font-size: 1.4rem;
@@ -906,7 +1014,7 @@ input[type="checkbox"]:disabled {
   height: 100%;
   object-fit: cover;
   display: block;
-}
+} 
 
 /* Penjelasan Gambar di Bawah */
 .work-desc {

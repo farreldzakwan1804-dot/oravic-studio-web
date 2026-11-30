@@ -833,3 +833,12 @@ if (document.readyState === "loading") {
 } else {
   initStrictInputs();
 }
+
+function updatePosisiLayanan() {
+    const el = document.getElementById("posisi-layanan");
+    if (!el) return;
+    el.textContent = window.innerWidth <= 768 ? "di bawah" : "di samping";
+  }
+
+  updatePosisiLayanan();
+  window.addEventListener("resize", updatePosisiLayanan);
