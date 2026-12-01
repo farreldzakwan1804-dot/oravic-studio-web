@@ -842,3 +842,26 @@ function updatePosisiLayanan() {
 
   updatePosisiLayanan();
   window.addEventListener("resize", updatePosisiLayanan);
+
+  document.addEventListener("DOMContentLoaded", () => {
+  const btnChatAdmin = document.getElementById("btnChatAdmin");
+
+  // Konfigurasi Nomor WA (Gunakan kode negara tanpa tanda +, misal 62 untuk Indonesia)
+  const nomorWA = "6285725049462";
+  const pesanOtomatis = "Halo Admin, saya ingin bertanya tentang layanan Anda.";
+
+  btnChatAdmin.addEventListener("click", () => {
+    // Tambahkan efek animasi tekan sesaat
+    btnChatAdmin.classList.add("is-pressed");
+
+    // Encode pesan agar aman untuk URL
+    const encodedPesan = encodeURIComponent(pesanOtomatis);
+    const urlWA = `https://wa.me/${nomorWA}?text=${encodedPesan}`;
+
+    // Beri jeda 180ms agar animasi klik terlihat jelas sebelum pindah tab
+    setTimeout(() => {``
+      btnChatAdmin.classList.remove("is-pressed");
+      window.open(urlWA, "_blank", "noopener,noreferrer");
+    }, 180);
+  });
+});

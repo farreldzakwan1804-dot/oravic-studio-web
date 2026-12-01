@@ -111,12 +111,82 @@ body { min-height: 100vh; position: relative; }
 
 .brand {
   display: flex;
+  justify-content: space-between;
   align-items: baseline;
   gap: 10px;
   letter-spacing: 0.18em;
 }
 .brand-mark { font-weight: 800; font-size: 1.1rem; color:#ff7000; }
 .brand-sub { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.3em; margin-left: -5px; }
+
+/* Styling Tombol Chat Admin */
+.btn-chat-admin {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 0;
+  margin-top: 16px;
+  padding: 3px 6px;
+  background-color: #25d36546;
+  color: rgb(2, 255, 112);
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: 1px solid rgba(2, 255, 112, 0.514);
+  border-radius: 25px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.25s ease,
+              background-color 0.25s ease;
+}
+
+/* Efek Kilau Cahaya saat Hover */
+.btn-chat-admin::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+/* Animasi Hover */
+.btn-chat-admin:hover {
+  background-color: #25d36546;
+  transform: translateY(-3px) scale(1.03);
+}
+
+.btn-chat-admin:hover::before {
+  left: 130%;
+}
+
+.btn-chat-admin:hover .wa-icon {
+  animation: wiggle 0.5s ease-in-out;
+}
+
+/* Animasi saat Dipencet (Active & Class JS) */
+.btn-chat-admin:active,
+.btn-chat-admin.is-pressed {
+  transform: translateY(1px) scale(0.94);
+  box-shadow: 0 2px 8px rgba(37, 211, 102, 0.4);
+  transition: transform 0.1s ease;
+}
+
+/* Keyframes Goyang Ikon WA */
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-15deg); }
+  50% { transform: rotate(15deg); }
+  75% { transform: rotate(-8deg); }
+}
 
 .bento {
   flex: 1;
@@ -419,6 +489,14 @@ body { min-height: 100vh; position: relative; }
   margin-bottom: 10px;
   padding: 0;
 }
+
+.peringatan {
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-bottom: 10px;
+  padding: 0;
+}
 .radio {
   display: flex;
   align-items: center;
@@ -615,6 +693,17 @@ input:focus, textarea:focus { outline: none; border-color: rgba(255,255,255,0.4)
   .dz-flow:hover .dz-flow-group,
   .dz-flow:active .dz-flow-group {
     animation-play-state: paused;
+  }
+
+  .btn-chat-admin{
+     padding: 3px 6px;
+     font-weight: 300;
+     font-size: 0.75rem;
+     gap: 1px;
+    }
+
+  .wa-icon{
+    display : none;
   }
 }
 
