@@ -605,102 +605,327 @@ Mohon informasi selanjutnya. Terima kasih!`;
 
 })();
 
-// ---------- Dazorec Promo Banner (kartu flip & efek look-at) ----------
+
+
 (function () {
   "use strict";
-
-    const flipCard = document.getElementById('flipCard');
-    const claimBtn = document.getElementById('claimBtn');
-    const cardArea = document.getElementById('cardArea');
-    const cardTilt = document.getElementById('cardTilt');
-    const textArea = document.getElementById('textArea');
-    const textTilt = document.getElementById('textTilt');
-
-    let isFlipped = false;
-    let autoFlipTimer;
-
-    // 1. Fungsi Putar Kartu 2 Kali (900deg) & Balik
-    function toggleFlip() {
-      isFlipped = !isFlipped;
-      flipCard.classList.toggle('is-flipped', isFlipped);
+ 
+  const banner   = document.getElementById("dazorecBanner");
+  const cardArea = document.getElementById("cardArea");
+  const cardTilt = document.getElementById("cardTilt");
+  const flipCard = document.getElementById("flipCard");
+  const claimBtn = document.getElementById("claimBtn");
+  const textArea = document.getElementById("textArea");
+  const textTilt = document.getElementById("textTilt");
+  if (!banner || !cardArea || !cardTilt || !flipCard) return;
+ 
+  const glow = banner.querySelector(".banner-ambient-glow");
+  const grid = banner.querySelector(".banner-bg-grid");
+ 
+  // ---------- Pengaturan (ubah di sini) ----------
+  const CFG = {
+    persp: 1000,                                 // px jarak perspektif 3D
+    card: { tilt: 24, shift: 16, zoom: 0.05 },   // derajat, px, penambahan skala saat kursor dekat
+    text: { tilt: 8,  shift: 8 },
+    glow: { x: 30, y: 16 },                      // px gerak cahaya ambient
+    grid: { x: 9,  y: 6 },                       // px gerak grid (berlawanan arah)
+    far:  0.55,                                  // kekuatan gerak saat kursor jauh (0..1); dekat = 1
+    idleFps: 30,                                 // batas fps saat mode goyang sendiri
+    flip: {
+      duration: 950,                             // ms, lama gerak "pop"
+      lift: 12,                                  // px kartu terangkat (pada ukuran kartu 250px)
+      pop: 1.06,                                 // skala puncak saat pop
+      wobble: 2.5,                               // derajat goyang kecil (rotateZ, tidak menyempitkan lebar)
+      auto: 6000                                 // jeda auto-flip (ms)
     }
-
-    function startAutoFlip() {
-      clearInterval(autoFlipTimer);
-      autoFlipTimer = setInterval(toggleFlip, 5000);
+  };
+ 
+  const mqReduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const mqCoarse = window.matchMedia("(hover: none), (pointer: coarse)");
+ 
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const f2 = (v) => (Math.round(v * 100) / 100);
+ 
+  // ---------- Elemen tambahan (dibuat otomatis, HTML tidak perlu diubah) ----------
+  const glares = [];
+  flipCard.querySelectorAll(".card-face").forEach((face) => {
+    const el = document.createElement("i");
+    el.className = "card-glare";
+    el.setAttribute("aria-hidden", "true");
+    face.appendChild(el);
+    glares.push({ el, sign: 1 });   // kedua sisi menghadap depan, arah geser sama
+  });
+  const shadow = document.createElement("i");
+  shadow.className = "card-shadow";
+  shadow.setAttribute("aria-hidden", "true");
+  cardArea.appendChild(shadow);
+ 
+  // =====================================================================
+  // 1) TUKAR SISI KARTU (tanpa putar sumbu)
+  //    - Sisi depan/belakang: crossfade lewat CSS transition (class .is-flipped)
+  //    - "Pop": kartu terangkat, membesar tipis, goyang kecil lalu mendarat (Web Animations)
+  // =====================================================================
+  let flipped = false;
+  let popAnim = null;
+  let autoTimer = null;
+ 
+  function pop() {
+    if (popAnim || !flipCard.animate || mqReduce.matches) return;   // pop yang sedang jalan dibiarkan selesai
+    const F = CFG.flip;
+    const u = (cardArea.offsetWidth || 250) / 250;
+    const lift = F.lift * u;
+    const anim = flipCard.animate(
+      [
+        { transform: "translate3d(0,0,0) scale(1) rotate(0deg)" },
+        { transform: "translate3d(0," + (-lift) + "px,0) scale(" + F.pop + ") rotate(" + (-F.wobble) + "deg)", offset: 0.3 },
+        { transform: "translate3d(0," + (-lift * 0.5) + "px,0) scale(" + (1 + (F.pop - 1) * 0.6) + ") rotate(" + (F.wobble * 0.7) + "deg)", offset: 0.62 },
+        { transform: "translate3d(0,0,0) scale(1) rotate(0deg)" }
+      ],
+      { duration: F.duration, easing: "cubic-bezier(0.45, 0, 0.25, 1)" }
+    );
+    popAnim = anim;
+    anim.onfinish = anim.oncancel = function () { if (popAnim === anim) popAnim = null; };
+  }
+ 
+  function flip() {
+    flipped = !flipped;
+    flipCard.classList.toggle("is-flipped", flipped);   // memicu crossfade (CSS)
+    pop();
+  }
+ 
+  function startAuto() {
+    stopAuto();
+    if (mqReduce.matches) return;
+    autoTimer = setInterval(function () {
+      if (visible && !document.hidden && !pressed) flip();
+    }, CFG.flip.auto);
+  }
+  function stopAuto() { clearInterval(autoTimer); autoTimer = null; }
+ 
+  flipCard.addEventListener("click", function () {
+    flip();
+    if (visible) startAuto();          // reset hitungan auto-flip
+  });
+ 
+  if (claimBtn) {
+    claimBtn.addEventListener("click", function (e) {
+      e.stopPropagation();             // jangan ikut memutar kartu
+      alert("Silakan pilih layanan di menu sebelah kiri untuk klaim Diskon 20%!");
+    });
+  }
+ 
+  // =====================================================================
+  // 2) LOOK-AT: kartu & teks mengikuti kursor dari mana saja
+  // =====================================================================
+  let vw = window.innerWidth, vh = window.innerHeight;
+  const geo = {
+    card: { cx: 0, cy: 0, w: 250 },
+    text: { cx: 0, cy: 0, on: false }
+  };
+  let dirty = true;
+  let visible = false;
+  let pointerActive = false;
+  let pressed = false;
+  let px = 0, py = 0;
+  let touchTimer = null;
+ 
+  // Posisi di-cache; hanya diukur ulang saat scroll/resize (bukan tiap frame)
+  function measure() {
+    vw = window.innerWidth;
+    vh = window.innerHeight;
+    let r = cardArea.getBoundingClientRect();
+    geo.card.cx = r.left + r.width / 2;
+    geo.card.cy = r.top + r.height / 2;
+    geo.card.w = r.width;
+    if (textArea && textArea.getClientRects().length) {
+      r = textArea.getBoundingClientRect();
+      geo.text.cx = r.left + r.width / 2;
+      geo.text.cy = r.top + r.height / 2;
+      geo.text.on = true;
+    } else {
+      geo.text.on = false;
     }
-
-    // Klik di mana saja pada kartu akan langsung memutar kartu 2 kali
-    flipCard.addEventListener('click', () => {
-      toggleFlip();
-      startAutoFlip(); // Reset timer otomatis agar tidak langsung balik lagi
-    });
-
-    // Tombol Klaim di balik kartu (tetap memutar atau menjalankan aksi klaim)
-    claimBtn.addEventListener('click', (e) => {
-      e.stopPropagation(); // Mencegah bentrok dengan klik kartu
-      alert('Silakan pilih layanan di menu sebelah kiri untuk klaim Diskon 20%!');
-    });
-
-    startAutoFlip();
-
-    // 2. Efek Proximity Look-At yang Ringan dengan requestAnimationFrame
-    let mouseX = -9999;
-    let mouseY = -9999;
-    let isMouseActive = false;
-
-    function updateLookAt(targetContainer, tiltElement, maxAngle) {
-      if (!isMouseActive) {
-        tiltElement.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
-        return;
-      }
-
-      const rect = targetContainer.getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height / 2;
-
-      const deltaX = mouseX - centerX;
-      const deltaY = mouseY - centerY;
-      const distance = Math.hypot(deltaX, deltaY);
-
-      const maxRadius = 460;
-
-      if (distance < maxRadius) {
-        const proximity = 1 - (distance / maxRadius);
-        const strength = Math.pow(proximity, 1.35);
-
-        const normX = deltaX / (maxRadius * 0.5);
-        const normY = deltaY / (maxRadius * 0.5);
-
-        const rotateY = Math.max(-maxAngle, Math.min(maxAngle, normX * maxAngle * strength));
-        const rotateX = Math.max(-maxAngle, Math.min(maxAngle, -normY * maxAngle * strength));
-        const scale = 1 + (0.035 * strength);
-
-        tiltElement.style.transform = `rotateX(${rotateX.toFixed(5)}deg) rotateY(${rotateY.toFixed(5)}deg) scale(${scale.toFixed(3)})`;
-      } else {
-        tiltElement.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
-      }
+    dirty = false;
+  }
+ 
+  // Seberapa jauh & ke arah mana "mata" harus menoleh (nx, ny: -1..1), k: kekuatan
+  function look(g, t, phase) {
+    if (pointerActive) {
+      const dx = px - g.cx, dy = py - g.cy;
+      const nx = clamp(dx / (vw * 0.5), -1, 1);
+      const ny = clamp(dy / (vh * 0.5), -1, 1);
+      const prox = 1 - clamp(Math.hypot(dx, dy) / (Math.hypot(vw, vh) * 0.5), 0, 1);
+      return { nx: nx, ny: ny, k: CFG.far + (1 - CFG.far) * prox, prox: prox };
     }
-
-    let ticking = false;
-    document.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      isMouseActive = true;
-
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          updateLookAt(cardArea, cardTilt, 20);
-          updateLookAt(textArea, textTilt, 10);
-          ticking = false;
-        });
-        ticking = true;
-      }
-    }, { passive: true });
-
-    document.addEventListener('mouseleave', () => {
-      isMouseActive = false;
-      cardTilt.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
-      textTilt.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
-    });
+    // Mode goyang sendiri (tanpa kursor)
+    let ny = Math.cos(t * 0.6 + 1 + phase) * 0.4;
+    if (mqCoarse.matches) {
+      // HP: kemiringan vertikal ikut posisi banner saat di-scroll
+      ny = clamp(ny * 0.6 + clamp((g.cy - vh / 2) / (vh / 2), -1, 1) * 0.7, -1, 1);
+    }
+    return { nx: Math.sin(t * 0.8 + phase) * 0.55, ny: ny, k: 0.8, prox: 0.35 };
+  }
+ 
+  // Nilai sekarang (cur), tujuan (tar), dan kecepatan mengikuti (0..1 per ~16ms)
+  const FOLLOW = {
+    rx: 0.10, ry: 0.10, x: 0.09, y: 0.09, s: 0.12,
+    gx: 0.16, gy: 0.16, go: 0.12,
+    trx: 0.07, try_: 0.07, tx: 0.06, ty: 0.06,
+    bx: 0.05, by: 0.05
+  };
+  const KEYS = Object.keys(FOLLOW);
+  const cur = {}, tar = {};
+  KEYS.forEach((k) => { cur[k] = 0; tar[k] = 0; });
+  cur.s = tar.s = 1;
+ 
+  function setTargets(now) {
+    const t = now / 1000;
+    const c = look(geo.card, t, 0);
+    const C = CFG.card;
+    tar.ry = c.nx * C.tilt * c.k;
+    tar.rx = -c.ny * C.tilt * c.k;
+    tar.x  = c.nx * C.shift * c.k;
+    tar.y  = c.ny * C.shift * 0.6 * c.k;
+    tar.s  = (1 + C.zoom * c.prox) * (pressed ? 0.95 : 1);
+    tar.gx = c.nx * geo.card.w * 0.5;
+    tar.gy = c.ny * geo.card.w * 0.35;
+    tar.go = pointerActive ? 0.25 + 0.75 * c.prox : 0.4;
+    tar.bx = c.nx;
+    tar.by = c.ny;
+ 
+    if (geo.text.on) {
+      const d = look(geo.text, t, 1.3);
+      tar.try_ = d.nx * CFG.text.tilt * d.k;
+      tar.trx  = -d.ny * CFG.text.tilt * d.k;
+      tar.tx   = d.nx * CFG.text.shift * d.k;
+      tar.ty   = d.ny * CFG.text.shift * 0.6 * d.k;
+    }
+  }
+ 
+  function apply() {
+    cardTilt.style.transform =
+      "perspective(" + CFG.persp + "px) translate3d(" + f2(cur.x) + "px," + f2(cur.y) + "px,0) rotateX(" + f2(cur.rx) +
+      "deg) rotateY(" + f2(cur.ry) + "deg) scale(" + cur.s.toFixed(3) + ")";
+ 
+    for (let i = 0; i < glares.length; i++) {
+      const g = glares[i];
+      g.el.style.transform = "translate3d(" + f2(cur.gx * g.sign) + "px," + f2(cur.gy) + "px,0)";
+      g.el.style.opacity = cur.go.toFixed(2);
+    }
+    shadow.style.translate = f2(cur.x * 1.4) + "px 0";
+ 
+    if (geo.text.on && textTilt) {
+      textTilt.style.transform =
+        "perspective(" + CFG.persp + "px) translate3d(" + f2(cur.tx) + "px," + f2(cur.ty) + "px,0) rotateX(" + f2(cur.trx) +
+        "deg) rotateY(" + f2(cur.try_) + "deg)";
+    }
+    if (glow) glow.style.translate = f2(cur.bx * CFG.glow.x) + "px " + f2(cur.by * CFG.glow.y) + "px";
+    if (grid) grid.style.translate = f2(-cur.bx * CFG.grid.x) + "px " + f2(-cur.by * CFG.grid.y) + "px";
+  }
+ 
+  function rest() {
+    KEYS.forEach((k) => { tar[k] = 0; });
+    tar.s = 1;
+    KEYS.forEach((k) => { cur[k] = tar[k]; });
+    apply();
+  }
+ 
+  // ---------- Loop tunggal ----------
+  let raf = 0;
+  let lastDraw = 0;
+ 
+  function frame(now) {
+    raf = 0;
+    if (!visible || document.hidden) return;
+ 
+    const idle = !pointerActive;
+    if (idle && now - lastDraw < 1000 / CFG.idleFps - 1) {   // batasi fps saat idle
+      raf = requestAnimationFrame(frame);
+      return;
+    }
+    const dt = Math.min(now - (lastDraw || now - 16.7), 64);
+    lastDraw = now;
+ 
+    if (dirty) measure();
+    setTargets(now);
+ 
+    let moving = false;
+    for (let i = 0; i < KEYS.length; i++) {
+      const k = KEYS[i];
+      const step = 1 - Math.pow(1 - FOLLOW[k], dt / 16.667);   // independen dari refresh rate
+      const d = tar[k] - cur[k];
+      cur[k] += d * step;
+      if (Math.abs(d) > 0.01) moving = true;
+    }
+    apply();
+ 
+    if (moving || idle) raf = requestAnimationFrame(frame);    // diam & ada kursor -> berhenti total
+  }
+ 
+  function request() {
+    if (raf || !visible || document.hidden || mqReduce.matches) return;
+    lastDraw = 0;
+    raf = requestAnimationFrame(frame);
+  }
+ 
+  // ---------- Input ----------
+  function onPointer(e) {
+    px = e.clientX;
+    py = e.clientY;
+    pointerActive = true;
+    if (e.pointerType && e.pointerType !== "mouse") {
+      // Sentuhan: setelah jari lepas, kembali ke mode goyang sendiri
+      clearTimeout(touchTimer);
+      touchTimer = setTimeout(function () { pointerActive = false; request(); }, 1400);
+    }
+    request();
+  }
+  window.addEventListener("pointermove", onPointer, { passive: true });
+  window.addEventListener("pointerdown", onPointer, { passive: true });
+  document.documentElement.addEventListener("mouseleave", function () { pointerActive = false; request(); });
+  window.addEventListener("blur", function () { pointerActive = false; });
+ 
+  // Efek tekan pada kartu
+  const press = function (v) { return function () { pressed = v; request(); }; };
+  flipCard.addEventListener("pointerdown", press(true));
+  ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) {
+    flipCard.addEventListener(ev, press(false));
+  });
+ 
+  // Scroll/resize: cukup tandai posisi perlu diukur ulang (capture: body bisa jadi scroller)
+  window.addEventListener("scroll", function () { dirty = true; request(); }, { passive: true, capture: true });
+  window.addEventListener("resize", function () { dirty = true; request(); });
+ 
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) { stopAuto(); } else if (visible) { startAuto(); request(); }
+  });
+ 
+  // ---------- Aktif hanya saat banner terlihat ----------
+  function setVisible(v) {
+    if (v === visible) return;
+    visible = v;
+    if (v) {
+      dirty = true;
+      startAuto();
+      request();
+    } else {
+      stopAuto();
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    }
+  }
+ 
+  if (mqReduce.matches) {
+    rest();                         // tanpa tilt/goyang; flip tetap bisa diklik
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      setVisible(entries[entries.length - 1].isIntersecting);
+    }, { rootMargin: "120px 0px" }).observe(banner);
+  } else {
+    setVisible(true);
+  }
+ 
+  mqReduce.addEventListener && mqReduce.addEventListener("change", function () {
+    if (mqReduce.matches) { stopAuto(); rest(); } else { if (visible) startAuto(); request(); }
+  });
 })();
