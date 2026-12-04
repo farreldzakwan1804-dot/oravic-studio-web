@@ -20,7 +20,15 @@
 
   <!-- INTRO -->
   <section class="intro" id="intro">
+    <div class="intro-fill" id="introFill" aria-hidden="true"></div>
     <div class="intro-text" id="introText">SELAMAT DATANG DI</div>
+    <button class="scroll-hint" id="scrollHint" type="button" aria-label="Scroll ke bawah">
+      <span class="scroll-hint-text">Scroll</span>
+      <svg class="scroll-hint-arrow" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 4v15" />
+        <path d="M5 13l7 7 7-7" />
+      </svg>
+    </button>
   </section>
 
   <!-- MAIN -->
@@ -39,29 +47,49 @@
     </header>
 
     <section class="bento">
-      <!-- Left -->
-<article class="card card-side fade-card">
-<h2 class="card-title">Tentang Kami</h2>
-
-<div class="about-short">
+<!-- Left -->
+<article class="card card-side">
+  <h2 class="card-title">Tentang Kami</h2>
+  
   <div class="about-text">
     <p class="about-lead">
-     <strong>Dazorec</strong> hadir sebagai agensi kreatif untuk merancang berbagai kebutuhan visual, mulai dari logo, maskot, poster, hingga kebutuhan visual lainnya.</p>
+      <strong>Dazorec Studio</strong> adalah agensi kreatif terpercaya yang siap mewujudkan identitas visual impianmu. Kami merancang desain profesional—mulai dari logo eksklusif, maskot berkarakter, hingga poster dan aset visual berkelas yang membuat brand-mu tampil beda.
     </p>
     <p class="about-meta">         
-    ​Cocok untuk bisnis, UMKM, brand, startup, developer, kreator, media, tim, komunitas, organisasi, lembaga, event, hingga proyek personal.
+      Solusi tepat bagi bisnis, UMKM, startup, kreator, tim esport, hingga proyek personal yang ingin mencuri perhatian audiens sejak pandangan pertama.
     </p>
   </div>
+
+  <div class="about-bottom-split">
+    <div class="about-poster-box loading-container">
+      <div class="loading-gradient-bg"></div>
+      <span class="loading-text">Loading</span>
+      <img src="asset/poster_tentang.webp" alt="Poster Tentang Kami" class="about-poster-img" loading="lazy" />
+    </div>
+
+    <ul class="about-highlights-list">
+      <li><strong>D</strong><span>esain 100% Orisinal &amp; Eksklusif</span></li>
+      <li><strong>A</strong><span>manah &amp; Pengerjaan Tepat Waktu</span></li>
+      <li><strong>Z</strong><span>ona Revisi yang Fleksibel</span></li>
+      <li><strong>O</strong><span>ptimal di Berbagai Media</span></li>
+      <li><strong>R</strong><span>espon Cepat &amp; Pelayanan Ramah</span></li>
+      <li><strong>E</strong><span>fisien Tanpa Proses Ribet</span></li>
+      <li><strong>C</strong><span>ocok untuk Semua Skala Bisnis</span></li>
+    </ul>
+  </div>
 </article>
+
       <!-- Center (main) -->
-      <article class="card card-main fade-card">
+      <article class="card card-main">
         <h2 class="card-title">LAYANAN KAMI</h2>
         <div class="pembungkus_services">
           <div class="services">
-            <button class="svc-btn" data-service="logo">Desain Logo</button>
-            <button class="svc-btn" data-service="mascot">Desain Mascot</button>
+            <button class="svc-btn" data-service="logo">Desain & Animasi Logo</button>
+            <button class="svc-btn" data-service="mascot">Desain & Animasi Mascot</button>
+            <button class="svc-btn" data-service="poster">Desain & Animasi Poster</button>
+            <button class="svc-btn" data-service="banner">Desain Banner</button>
+            <button class="svc-btn" data-service="merchandise">Desain Merchandise</button>
             <button class="svc-btn" id="webBtn" data-service="web">Pembuatan Website</button>
-            <button class="svc-btn" data-service="lain">Layanan Lain</button>
           </div>
           <div class="teks_services">
             <p class="about-meta1">
@@ -70,62 +98,114 @@
               pilih lalu klik layanan <span id="posisi-layanan">di samping</span>, isi form pemesanan, lalu klik Kirim Pesanan untuk diarahkan ke WhatsApp Dazorec.</p>
           <!--ALUR PEMESANAN-->  
             <div class="dz-flow">
-  <div class="dz-flow-track">
-    <!-- Grup 1 (Utama) -->
-    <ol class="dz-flow-group">
-      <li class="dz-flow-step">
-        <span class="dz-flow-num">01</span>
-        <span class="dz-flow-label">Pilih layanan</span>
-      </li>
-      <li class="dz-flow-step">
-        <span class="dz-flow-num">02</span>
-        <span class="dz-flow-label">Isi formulir</span>
-      </li>
-      <li class="dz-flow-step">
-        <span class="dz-flow-num">03</span>
-        <span class="dz-flow-label">Klik tombol kirim</span>
-      </li>
-      <li class="dz-flow-step">
-        <span class="dz-flow-num">04</span>
-        <span class="dz-flow-label">Diskusi &amp; Pengerjaan</span>
-      </li>
-      <li class="dz-flow-step simpel">
-        <span class="dz-flow-num">-</span>
-        <span class="dz-flow-label" >Simpel kan? Pesan Sekarang!!</span>
-      </li>
-    </ol>
+              <div class="dz-flow-track">
+                <ol class="dz-flow-group">
+                  <li class="dz-flow-step">
+                    <span class="dz-flow-num">01</span>
+                    <span class="dz-flow-label">Pilih layanan</span>
+                  </li>
+                  <li class="dz-flow-step">
+                    <span class="dz-flow-num">02</span>
+                    <span class="dz-flow-label">Isi formulir</span>
+                  </li>
+                  <li class="dz-flow-step">
+                    <span class="dz-flow-num">03</span>
+                    <span class="dz-flow-label">Klik tombol kirim</span>
+                  </li>
+                  <li class="dz-flow-step">
+                    <span class="dz-flow-num">04</span>
+                    <span class="dz-flow-label">Diskusi &amp; Pengerjaan</span>
+                  </li>
+                  <li class="dz-flow-step simpel">
+                    <span class="dz-flow-num">-</span>
+                    <span class="dz-flow-label" >Simpel kan? Pesan Sekarang!!</span>
+                  </li>
+                </ol>
 
-    <!-- Grup 2 (Duplikat otomatis untuk loop mobile) -->
-    <ol class="dz-flow-group dz-flow-clone" aria-hidden="true">
-      <li class="dz-flow-step">
-        <span class="dz-flow-num">01</span>
-        <span class="dz-flow-label">Pilih layanan</span>
-      </li>
-      <li class="dz-flow-step">
-        <span class="dz-flow-num">02</span>
-        <span class="dz-flow-label">Isi formulir</span>
-      </li>
-      <li class="dz-flow-step">
-        <span class="dz-flow-num">03</span>
-        <span class="dz-flow-label">Klik tombol kirim</span>
-      </li>
-      <li class="dz-flow-step">
-        <span class="dz-flow-num">04</span>
-        <span class="dz-flow-label">Diskusi &amp; Pengerjaan</span>
-      </li>
-      <li class="dz-flow-step simpel">
-        <span class="dz-flow-num">-</span>
-        <span class="dz-flow-label">Simpel kan? Pesan Sekarang!!</span>
-      </li>
-    </ol>
-  </div>
-</div>
+                <ol class="dz-flow-group dz-flow-clone" aria-hidden="true">
+                  <li class="dz-flow-step">
+                    <span class="dz-flow-num">01</span>
+                    <span class="dz-flow-label">Pilih layanan</span>
+                  </li>
+                  <li class="dz-flow-step">
+                    <span class="dz-flow-num">02</span>
+                    <span class="dz-flow-label">Isi formulir</span>
+                  </li>
+                  <li class="dz-flow-step">
+                    <span class="dz-flow-num">03</span>
+                    <span class="dz-flow-label">Klik tombol kirim</span>
+                  </li>
+                  <li class="dz-flow-step">
+                    <span class="dz-flow-num">04</span>
+                    <span class="dz-flow-label">Diskusi &amp; Pengerjaan</span>
+                  </li>
+                  <li class="dz-flow-step simpel">
+                    <span class="dz-flow-num">-</span>
+                    <span class="dz-flow-label">Simpel kan? Pesan Sekarang!!</span>
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- Card Banner di bawah alur pemesanan, disamping pilihan layanan -->
+            <div class="services-banner-card">
+              <div class="dazorec-banner-wrapper" id="dazorecBanner">
+                <div class="banner-bg-grid"></div>
+                <div class="banner-ambient-glow"></div>
+
+                <!-- KIRI: Kartu Promo Melayang, Berkilau, & Berputar 2x saat Diklik -->
+                <div class="card-area" id="cardArea">
+                  <div class="float-card-layer">
+                    <div class="card-tilt-layer" id="cardTilt">
+                      <div class="card-flip-inner" id="flipCard" title="Klik kartu untuk memutar">
+          
+                        <!-- Sisi Depan -->
+                        <div class="card-face card-front">
+                          <span class="front-pill">Penawaran Terbatas</span>
+                          <div class="front-discount">DISKON 20%</div>
+                          <div class="front-quota">Khusus untuk <span>3 Pelanggan Pertama</span></div>
+                          <div class="click-hint">↻ Klik kartu untuk detail</div>
+                        </div>
+
+                        <!-- Sisi Belakang -->
+                        <div class="card-face card-back">
+                          <span class="back-alert">⚡ Kuota Hampir Habis!</span>
+                          <div class="back-title">Segera Pesan Sekarang Sebelum Kehabisan Diskon!</div>
+                          <button class="back-cta" id="claimBtn">
+                            <- Klaim Promo Sekarang
+                          </button>
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- KANAN: Penjelasan Promo Pelanggan Pertama -->
+                <div class="text-area" id="textArea">
+                  <div class="float-text-layer">
+                    <div class="text-tilt-layer" id="textTilt">
+                      <div class="promo-eyebrow">
+                        <span class="pulse-dot"></span> PROMO PELANGGAN PERTAMA
+                      </div>
+                      <h2 class="promo-heading">
+                        Wujudkan Desain Impian dengan <span>Harga Spesial!</span>
+                      </h2>
+                      <p class="promo-paragraph">
+                        Baru pertama kali order di <strong>Dazorec Studio</strong>? Nikmati potongan harga langsung sebesar <strong>20%</strong> untuk semua layanan desain & animasi. Tanpa perlu login! Pilih layanan di samping dan amankan slotmu sebelum kuota terpenuhi!
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
       </article>
 
       <!-- Right -->
-<article class="card card-side fade-card">
+<article class="card card-side">
   <div class="works-header">
     <h2 class="card-title">KARYA KAMI</h2>
     <div class="works-nav">
@@ -136,9 +216,10 @@
   </div>
 
   <div class="works-carousel" id="worksCarousel">
-    <!-- Card 1 (Template utama untuk di-copas) -->
     <div class="work-item">
-      <div class="work-img-box">
+      <div class="work-img-box loading-container">
+        <div class="loading-gradient-bg"></div>
+        <span class="loading-text">Loading</span>
         <canvas class="work-canvas" data-work-src="asset/dazorec.webp" aria-label="Logo Brand"></canvas>
       </div>
       <div class="work-desc">
@@ -147,9 +228,10 @@
       </div>
     </div>
 
-    <!-- Card 2 -->
     <div class="work-item">
-      <div class="work-img-box">
+      <div class="work-img-box loading-container">
+        <div class="loading-gradient-bg"></div>
+        <span class="loading-text">Loading</span>
         <canvas class="work-canvas" data-work-src="asset/jura.webp" aria-label="Logo Esport"></canvas>
       </div>
       <div class="work-desc">
@@ -158,9 +240,10 @@
       </div>
     </div>
 
-    <!-- Card 3 -->
     <div class="work-item">
-      <div class="work-img-box">
+      <div class="work-img-box loading-container">
+        <div class="loading-gradient-bg"></div>
+        <span class="loading-text">Loading</span>
         <canvas class="work-canvas" data-work-src="asset/foursev.webp" aria-label="Logo Esport"></canvas>
       </div>
       <div class="work-desc">
@@ -169,9 +252,10 @@
       </div>
     </div>
 
-    <!-- Card 4 -->
     <div class="work-item">
-      <div class="work-img-box">
+      <div class="work-img-box loading-container">
+        <div class="loading-gradient-bg"></div>
+        <span class="loading-text">Loading</span>
         <canvas class="work-canvas" data-work-src="asset/belger.webp" aria-label="Logo Esport"></canvas>
       </div>
       <div class="work-desc">
@@ -180,9 +264,10 @@
       </div>
     </div>
 
-    <!-- Card 5 -->
     <div class="work-item">
-      <div class="work-img-box">
+      <div class="work-img-box loading-container">
+        <div class="loading-gradient-bg"></div>
+        <span class="loading-text">Loading</span>
         <canvas class="work-canvas" data-work-src="asset/n7.webp" aria-label="Logo Esport"></canvas>
       </div>
       <div class="work-desc">
@@ -191,9 +276,10 @@
       </div>
     </div>
 
-    <!-- Card 6 -->
     <div class="work-item">
-      <div class="work-img-box">
+      <div class="work-img-box loading-container">
+        <div class="loading-gradient-bg"></div>
+        <span class="loading-text">Loading</span>
         <canvas class="work-canvas" data-work-src="asset/pomed.webp" aria-label="Logo Esport"></canvas>
       </div>
       <div class="work-desc">
@@ -202,9 +288,10 @@
       </div>
     </div>
 
-    <!-- Card 7 -->
     <div class="work-item">
-      <div class="work-img-box">
+      <div class="work-img-box loading-container">
+        <div class="loading-gradient-bg"></div>
+        <span class="loading-text">Loading</span>
         <canvas class="work-canvas" data-work-src="asset/tengkorak.webp" aria-label="Logo Esport"></canvas>
       </div>
       <div class="work-desc">
@@ -213,9 +300,10 @@
       </div>
     </div>
 
-    <!-- Card 8 -->
     <div class="work-item">
-      <div class="work-img-box">
+      <div class="work-img-box loading-container">
+        <div class="loading-gradient-bg"></div>
+        <span class="loading-text">Loading</span>
         <canvas class="work-canvas" data-work-src="asset/your_team.webp" aria-label="Logo Esport"></canvas>
       </div>
       <div class="work-desc">
@@ -224,9 +312,10 @@
       </div>
     </div>
 
-    <!-- Card 9 -->
     <div class="work-item">
-      <div class="work-img-box">
+      <div class="work-img-box loading-container">
+        <div class="loading-gradient-bg"></div>
+        <span class="loading-text">Loading</span>
         <canvas class="work-canvas" data-work-src="asset/ksatria.webp" aria-label="Mascot Esport"></canvas>
       </div>
       <div class="work-desc">
@@ -235,9 +324,10 @@
       </div>
     </div>
 
-    <!-- Card 10 -->
     <div class="work-item">
-      <div class="work-img-box">
+      <div class="work-img-box loading-container">
+        <div class="loading-gradient-bg"></div>
+        <span class="loading-text">Loading</span>
         <canvas class="work-canvas" data-work-src="asset/anti_recall.webp" aria-label="Logo Esport"></canvas>
       </div>
       <div class="work-desc">
@@ -246,9 +336,10 @@
       </div>
     </div>
 
-    <!-- Card 11 -->
     <div class="work-item">
-      <div class="work-img-box">
+      <div class="work-img-box loading-container">
+        <div class="loading-gradient-bg"></div>
+        <span class="loading-text">Loading</span>
         <canvas class="work-canvas" data-work-src="asset/mascot_kuning.webp" aria-label="Mascot Esport"></canvas>
       </div>
       <div class="work-desc">
@@ -257,9 +348,10 @@
       </div>
     </div>
 
-    <!-- Card 12 -->
     <div class="work-item">
-      <div class="work-img-box">
+      <div class="work-img-box loading-container">
+        <div class="loading-gradient-bg"></div>
+        <span class="loading-text">Loading</span>
         <canvas class="work-canvas" data-work-src="asset/mascot_dazorec.webp" aria-label="Mascot Esport"></canvas>
       </div>
       <div class="work-desc">
@@ -268,9 +360,10 @@
       </div>
     </div>
 
-     <!-- Card 13 -->
     <div class="work-item">
-      <div class="work-img-box">
+      <div class="work-img-box loading-container">
+        <div class="loading-gradient-bg"></div>
+        <span class="loading-text">Loading</span>
         <canvas class="work-canvas" data-work-src="asset/hdw.webp" aria-label="Mascot Esport"></canvas>
       </div>
       <div class="work-desc">
@@ -278,319 +371,219 @@
         <p>Identitas Komunitas HUDAW</p>
       </div>
     </div>
-
   </div>
-
-  </div>
-
 </article>
-
     </section>
 
     <footer class="foot">© 2026 Dazorec</footer>
   </main> 
 
-  <!-- MODAL: Logo Design Order -->
+  <!-- MODAL: Desain & Animasi Logo -->
   <div class="modal-overlay" id="logoModal" aria-hidden="true">
-    <div class="modal" id="logoModalContent" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="0">
-      <button class="modal-close" id="modalClose" aria-label="Tutup">&times;</button>
-      <h2 id="modalTitle" class="modal-title">Pemesanan Logo Design</h2>
+    <div class="modal" id="logoModalContent" role="dialog" aria-modal="true" aria-labelledby="logoModalTitle" tabindex="0">
+      <button class="modal-close" id="modalLogoClose" aria-label="Tutup">&times;</button>
+      <h2 id="logoModalTitle" class="modal-title">Formulir Desain dan Animasi Logo</h2>
 
-      <form class="order-form" id="orderForm">
-        <!-- Jenis Logo -->
+      <form class="order-form" id="orderLogoForm">
+        <!-- Pilihan paket (berbentuk kotak 3 menyamping) -->
         <fieldset class="field">
-          <legend class="field-legend">Jenis Logo</legend>
-          <label class="radio"><input type="radio" name="logoType" value="brand" id="logoBrand" /><span>Logo Brand</span></label>
-          <label class="radio"><input type="radio" name="logoType" value="komunitas" id="logoKomunitas" /><span>Logo Komunitas</span></label>
-          <label class="radio"><input type="radio" name="logoType" value="esport" id="logoEsport" /><span>Logo Esport</span></label>
-          <label class="radio"><input type="radio" name="logoType" value="lain" id="logoLain" /><span>Logo Lain</span></label>
+          <legend class="field-legend">Pilihan Paket</legend>
+          <div class="package-grid-3">
+            <label class="package-box">
+              <input type="radio" name="logoPackage" value="Starter" required />
+              <span class="pkg-title">Starter</span>
+              <span class="pkg-price">Rp40.000</span>
+            </label>
+            <label class="package-box">
+              <input type="radio" name="logoPackage" value="Pro" />
+              <span class="pkg-title">Pro</span>
+              <span class="pkg-price">Rp100.000</span>
+            </label>
+            <label class="package-box">
+              <input type="radio" name="logoPackage" value="Enterprise" />
+              <span class="pkg-title">Enterprise</span>
+              <span class="pkg-price">min. Rp250.000</span>
+            </label>
+          </div>
         </fieldset>
 
-        <!-- Paket -->
-        <fieldset class="field">
-          <p class="peringatan">[!] Harga paket telah diubah</p>
-          <legend class="field-legend">Paket</legend>
-          <label class="radio">
-            <input type="radio" name="package" value="starter" id="pkgStarter" required/>
-            <span>Paket Starter  <em>Rp40.000</em></span>
-          </label>
-          <label class="radio">
-            <input type="radio" name="package" value="pro" id="pkgPro" />
-            <span>Paket Pro  <em>Rp100.000</em></span>
-          </label>
-          <label class="radio radio-enterprise">
-            <input type="radio" name="package" value="enterprise" id="pkgEnterprise" />
-            <span>Paket Enterprise  <em>min. Rp250.000</em></span>
-          </label>
-        </fieldset>
-
-        <!-- Inputs -->
-        <div class="field">
-          <label class="input-label" for="logoName">Nama untuk logo</label>
-          <input type="text" id="logoName" name="nameLogo" placeholder="cth. Dazorec" required />
-          <label class="checkbox-label" style="margin-top: 5px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
-            <input type="checkbox" id="noIdea" /> Belum ada ide
-        </label>
-        </div>
-        <div class="field">
-          <label class="input-label" for="baseShape">Bentuk dasar</label>
-          <input type="text" id="baseShape" name="shapeLogo" placeholder="cth. perisai, lingkaran, hexagon" required/>
-          <label class="checkbox-label" style="margin-top: 5px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
-            <input type="checkbox" id="noIdeaShape" /> Belum ada ide
-        </label>
-        </div>
-        <div class="field">
-          <label class="input-label" for="baseColor">Warna dasar</label>
-          <input type="text" id="baseColor" name="colorLogo" placeholder="cth. hitam oranye, biru putih" required/>
-          <label class="checkbox-label" style="margin-top: 5px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
-            <input type="checkbox" id="noIdeaColor" /> Belum ada ide
-        </label>
-        </div>
-        <div class="field">
-          <label class="input-label" for="notes">Catatan tambahan (Opsional)</label>
-          <textarea id="notes" name="notes" rows="3" placeholder="Deskripsikan kebutuhanmu..."></textarea>
+        <!-- Anda akan mendapatkan {sesuai isi paket} -->
+        <div class="field package-info-box">
+          <label class="input-label">Anda akan mendapatkan:</label>
+          <p id="logoPackageDesc" class="pkg-desc-text">Silakan pilih salah satu paket di atas untuk melihat detail yang didapatkan.</p>
         </div>
 
-        <button type="submit" class="submit-btn">Kirim Pesanan</button>
+        <!-- Input: Deskripsikan proyek atau desain anda secara singkat -->
+        <div class="field">
+          <label class="input-label" for="logoDesc">Deskripsikan proyek atau desain anda secara singkat</label>
+          <textarea id="logoDesc" name="logoDesc" rows="3" placeholder="Deskripsikan kebutuhan desain logo Anda..." required></textarea>
+        </div>
+
+        <!-- Checkbox animasi logo (berbentuk bulat) -->
+        <div class="field">
+          <label class="anim-checkbox-label">
+            <input type="checkbox" id="logoAnimCheckbox" name="logoAnim" />
+            <span>Tambah Animasi Logo</span>
+          </label>
+        </div>
+
+        <!-- Input: Referensi menggunakan link (jika ada) -->
+        <div class="field">
+          <label class="input-label" for="logoRef">Referensi menggunakan link (jika ada)</label>
+          <input type="text" id="logoRef" name="logoRef" placeholder="https://..." />
+        </div>
+
+        <!-- Tombol Kirim Ke WA Dazorec berwarna hijau transparan dengan logo WA -->
+        <button type="submit" class="btn-wa-order">
+          <svg class="wa-icon2" viewBox="0 0 24 24" width="44" height="44" fill="currentColor">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span>Kirim Ke WA Dazorec</span>
+        </button>
       </form>
     </div>
-
-    <!-- Enterprise detail pop-up card -->
-    <div class="ent-overlay" id="entOverlay"></div>
-    <div class="enterprise-card" id="enterpriseCard" aria-hidden="true">
-      <div class="enterprise-head">
-        <h3>Paket Enterprise</h3>
-      </div>
-      <p class="ent-tag"></p>
-      <ul class="ent-list">
-        <li>Revisi tanpa batas selama 30 hari</li>
-        <li>Pilihan konsep awal tanpa batas</li>
-        <li>File resolusi tinggi (SVG, EPS, AI, PNG, PDF)</li>
-        <li>Akses Antrean Prioritas</li>
-        <li>Variasi logo (primary, secondary, submark, monogram)</li>
-        <li>Brand mini-guide (warna &amp; font)</li>
-      </ul>
-      <p class="ent-price">Penetapan harga fleksibel yang disesuaikan dengan nilai investasi dan kebutuhan spesifik klien, menjamin kualitas maksimal serta kecepatan eksekusi.</p>
-      <button class="ent-close" id="entClose" aria-label="Tutup">Oke</button>
-    </div>
-
-    <div class="pro-overlay" id="proOverlay"></div>
-    <div class="pro-card" id="proCard" aria-hidden="true">
-      <div class="pro-head">
-        <h3>Paket Pro</h3>
-      </div>
-      <p class="pro-tag"></p> 
-      <ul class="pro-list">
-        <li>Revisi maksimal 5 kali</li>
-        <li>3 pilihan konsep awal</li>
-        <li>File resolusi tinggi (PNG, SVG)</li>
-        <li>Variasi logo (primary & secondary)
-      </ul>
-      <button class="pro-close" id="proClose" aria-label="Tutup">Oke</button>
-    </div>
-
-    <div class="str-overlay" id="strOverlay"></div>
-    <div class="starter-card" id="starterCard" aria-hidden="true">
-      <div class="starter-head">
-        <h3>Paket Starter</h3>
-      </div>
-      <p class="str-tag"></p> 
-      <ul class="str-list">
-        <li>Revisi maksimal 2 kali</li>
-        <li>1 konsep awal</li>
-        <li>File resolusi tinggi (PNG)</li>
-      </ul>
-      <button class="str-close" id="strClose" aria-label="Tutup">Oke</button>
-    </div>
   </div>
 
-<!-- MODAL: Mascot Design Order -->
-<div class="modal-overlay" id="MascotModal" aria-hidden="true">
-<div class="modal" id="mascotModalContent" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="0">
-  <button class="modal-close" id="modalMascotClose" aria-label="Tutup">&times;</button>
-  <h2 id="mascotTitle" class="modal-title">Pemesanan Mascot Design</h2>
- 
-  <form class="order-form" id="orderMascotForm">
-    <!-- Jenis Maskot -->
-    <fieldset class="field">
-      <legend class="field-legend">Jenis Maskot</legend>
-      <label class="radio"><input id="mascotBrand" type="radio" name="mascotType" value="brand" checked /><span>Maskot Brand</span></label>
-      <label class="radio"><input id="mascotKomunitas" type="radio" name="mascotType" value="komunitas" /><span>Maskot Komunitas</span></label>
-      <label class="radio"><input id="mascotEsport" type="radio" name="mascotType" value="esport" /><span>Maskot Esport</span></label>
-      <label class="radio"><input id="mascotLain" type="radio" name="mascotType" value="lain" /><span>Maskot Lain</span></label>
-    </fieldset>
+  <!-- MODAL: Desain & Animasi Maskot -->
+  <div class="modal-overlay" id="mascotModal" aria-hidden="true">
+    <div class="modal" id="mascotModalContent" role="dialog" aria-modal="true" aria-labelledby="mascotModalTitle" tabindex="0">
+      <button class="modal-close" id="modalMascotClose" aria-label="Tutup">&times;</button>
+      <h2 id="mascotModalTitle" class="modal-title">Formulir Desain dan Animasi Maskot</h2>
 
-        <!-- Input Nama Maskot -->
-<div class="field">
-  <label class="input-label" for="mascotName">Nama untuk maskot</label>
-  <input type="text" id="mascotName" name="logoName" placeholder="cth. Dazo" />
-  <!-- Checkbox khusus untuk nama -->
-  <label class="checkbox-label" style="margin-top: 5px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
-      <input type="checkbox" id="noIdeaName" /> Belum ada ide
-  </label>
-</div>
-
-<!-- Deskripsi Maskot -->
-<div class="field">
-  <label class="input-label" for="notesMascot">Deskripsi Maskot</label>
-  <textarea id="notesMascot" name="notes" rows="3" placeholder="cth. bentuk belah ketupat bertubuh manusia dengan warna hitam oranye..."></textarea>
-  <!-- Checkbox khusus untuk deskripsi -->
-  <label class="checkbox-label" style="margin-top: 5px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
-      <input type="checkbox" id="noIdeaNotes" /> Belum ada ide
-  </label>
-</div>
-
-<div class="view-grid-container">
-  <label class="field-legend" style="margin-bottom: 8px; display: block;">SUDUT PANDANG MASKOT</label>
-  
-  <div class="view-grid">
-      <!-- Baris 1 (Atas) -->
-      <label class="grid-box" title="Kanan belakang">
-          <input type="checkbox" name="angle" value="front-left">
-          <span class="box-check"></span>
-      </label>
-      <label class="grid-box" title="Belakang">
-          <input type="checkbox" name="angle" value="front">
-          <span class="box-check"></span>
-      </label>
-      <label class="grid-box" title="Kiri belakang">
-          <input type="checkbox" name="angle" value="front-right">
-          <span class="box-check"></span>
-      </label>
-
-      <!-- Baris 2 (Tengah) -->
-      <label class="grid-box" title="Kanan">
-          <input type="checkbox" name="angle" value="left">
-          <span class="box-check"></span>
-      </label>
+      <form class="order-form" id="orderMascotForm">
       
-      <!-- Kotak Tengah: Ikon Manusia (Kepala Sampai Dada) -->
-      <div class="grid-box center-person">
-          <svg viewBox="0 0 24 24" width="28" height="28" fill="#808080">
-              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+        <!-- Input: Deskripsikan proyek atau desain anda secara singkat -->
+        <div class="field">
+          <label class="input-label" for="mascotDesc">Deskripsikan proyek atau desain anda secara singkat</label>
+          <textarea id="mascotDesc" name="mascotDesc" rows="3" placeholder="Deskripsikan maskot impian Anda..." required></textarea>
+        </div>
+
+  <!-- Checkbox animasi (berbentuk bulat) -->
+        <div class="field">
+          <label class="anim-checkbox-label">
+            <input type="checkbox" id="mascotAnimCheckbox" name="mascotAnim" />
+            <span>Tambah Animasi Maskot</span>
+          </label>
+        </div>
+
+        <!-- Input: Referensi menggunakan link (jika ada) -->
+        <div class="field">
+          <label class="input-label" for="mascotRef">Referensi menggunakan link (jika ada)</label>
+          <input type="text" id="mascotRef" name="mascotRef" placeholder="https://..." />
+        </div>
+
+        <!-- Tombol Kirim Ke WA Dazorec berwarna hijau transparan dengan logo WA -->
+        <button type="submit" class="btn-wa-order">
+          <svg class="wa-icon2" viewBox="0 0 24 24" width="44" height="44" fill="currentColor">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
           </svg>
-      </div>
-
-      <label class="grid-box" title="Kiri">
-          <input type="checkbox" name="angle" value="right">
-          <span class="box-check"></span>
-      </label>
-
-      <!-- Baris 3 (Bawah) -->
-      <label class="grid-box" title="Kanan depan">
-          <input type="checkbox" name="angle" value="back-left">
-          <span class="box-check"></span>
-      </label>
-      <label class="grid-box" title="Depan">
-          <input type="checkbox" name="angle" value="back">
-          <span class="box-check">Depan</span>
-      </label>
-      <label class="grid-box" title="Kiri depan">
-          <input type="checkbox" name="angle" value="back-right">
-          <span class="box-check"></span>
-      </label>
-  </div>
-</div>
-
-<!-- Pilihan Pose Maskot -->
-<div class="field pose-field-wrapper">
-  <label class="field-legend pose-legend">PILIHAN POSE</label>
-  
-  <!-- Checkbox Pilihan Pose (Gaya Kotak Card seperti Jenis Maskot) -->
-  <div class="pose-options-container">
-      <label class="radio pose-card-label">
-          <input type="checkbox" name="pose" value="standar" checked disabled />
-          <span>Standar (Default / Pose Utama)</span>
-      </label>
-      <label class="radio pose-card-label">
-          <input type="checkbox" name="pose" value="pegang produk" />
-          <span>Pegang Produk</span>
-      </label>
-      <label class="radio pose-card-label">
-          <input type="checkbox" name="pose" value="melompat" />
-          <span>Melompat</span>
-      </label>
-      <label class="radio pose-card-label">
-          <input type="checkbox" name="pose" value="menyapa" />
-          <span>Menyapa</span>
-      </label>
+          <span>Kirim Ke WA Dazorec</span>
+        </button>
+      </form>
+    </div>
   </div>
 
-  <!-- Pilihan Pose Kustom (Tambah Input Dinamis) -->
-  <div class="custom-pose-section">
-      <label class="input-label custom-pose-title">POSE KUSTOM TAMBAHAN</label>
-      
-      <div id="customPoseContainer" class="custom-pose-container">
-          <div class="custom-pose-item">
-              <input type="text" name="customPose[]" placeholder="cth. Pose bawa senjata" class="custom-pose-input" />
-          </div>
-      </div>
+  <!-- MODAL: Desain & Animasi Poster -->
+  <div class="modal-overlay" id="posterModal" aria-hidden="true">
+    <div class="modal" id="posterModalContent" role="dialog" aria-modal="true" aria-labelledby="posterModalTitle" tabindex="0">
+      <button class="modal-close" id="modalPosterClose" aria-label="Tutup">&times;</button>
+      <h2 id="posterModalTitle" class="modal-title">Formulir Desain dan Animasi Poster</h2>
 
-      <button type="button" id="addPoseBtn" class="add-pose-btn">+ Tambah Pose Lainnya</button>
-  </div>
-</div>
-
-
-
-    <button type="submit" class="submit-btn">Kirim Pesanan</button>
-  </form>
-</div>
-
-  </div>
-</div>
-
-
-<!-- Elemen Notifikasi Toast -->
-<div class="toast" id="toast" aria-hidden="true">Layanan ini akan segera tersedia</div>
-
-<!-- MODAL LAYANAN LAINNYA-->
-<div class="modal-overlay" id="lainModal" aria-hidden="true">
-  <div class="modal" id="lainModalContent" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="0">
-    <button class="modal-close" id="modalLainClose" aria-label="Tutup">&times;</button>
-    <h2 id="modalTitle" class="modal-title">Layanan Dazorec Lainnya</h2>
-
-    <ul class="dazorec-extra-list">
-      <li class="dazorec-extra-item">
-        <span class="dazorec-extra-bullet" aria-hidden="true"></span>
-        <div class="dazorec-extra-content">
-          <strong class="dazorec-extra-name">Desain Poster</strong>
-          <span class="dazorec-extra-desc">Poster event, promo, rilis produk, dan konten kampanye visual.</span>
+      <form class="order-form" id="orderPosterForm">
+        <!-- Input: Deskripsikan proyek atau desain anda secara singkat -->
+        <div class="field">
+          <label class="input-label" for="posterDesc">Deskripsikan proyek atau desain anda secara singkat</label>
+          <textarea id="posterDesc" name="posterDesc" rows="3" placeholder="Deskripsikan konsep poster Anda..." required></textarea>
         </div>
-      </li>
-    
-      <li class="dazorec-extra-item">
-        <span class="dazorec-extra-bullet" aria-hidden="true"></span>
-        <div class="dazorec-extra-content">
-          <strong class="dazorec-extra-name">Desain Banner</strong>
-          <span class="dazorec-extra-desc">Banner media sosial, header kanal, promosi digital, dan kebutuhan cetak.</span>
+
+        <!-- Checkbox animasi (berbentuk bulat) -->
+        <div class="field">
+          <label class="anim-checkbox-label">
+            <input type="checkbox" id="posterAnimCheckbox" name="posterAnim" />
+            <span>Tambah Animasi Poster</span>
+          </label>
         </div>
-      </li>
-    
-      <li class="dazorec-extra-item">
-        <span class="dazorec-extra-bullet" aria-hidden="true"></span>
-        <div class="dazorec-extra-content">
-          <strong class="dazorec-extra-name">Animasi Logo</strong>
-          <span class="dazorec-extra-desc">Gerakan logo halus dan berkarakter untuk intro, identitas, maupun brand showcase.</span>
+
+        <!-- Input: Referensi menggunakan link (jika ada) -->
+        <div class="field">
+          <label class="input-label" for="posterRef">Referensi menggunakan link (jika ada)</label>
+          <input type="text" id="posterRef" name="posterRef" placeholder="https://..." />
         </div>
-      </li>
-    
-      <li class="dazorec-extra-item">
-        <span class="dazorec-extra-bullet" aria-hidden="true"></span>
-        <div class="dazorec-extra-content">
-          <strong class="dazorec-extra-name">Animasi Poster</strong>
-          <span class="dazorec-extra-desc">Poster statis yang dihidupkan dengan motion dinamis agar lebih menarik perhatian.</span>
-        </div>
-      </li>
-    </ul>
-    <label class="input-label" for="logoName">  </label>
-    <label class="input-label" for="pesanInput">Kebutuhan anda: </label>
-    <input type="text" id="pesanInput" placeholder="Ketik kebutuhan Anda, cth. Animasi Logo" />
-    <button type="button" class="submit-btn" id="kirimWaBtn">Kirim ke WA</button>
+
+        <!-- Tombol Kirim Ke WA Dazorec berwarna hijau transparan dengan logo WA -->
+        <button type="submit" class="btn-wa-order">
+          <svg class="wa-icon2" viewBox="0 0 24 24" width="44" height="44" fill="currentColor">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span>Kirim Ke WA Dazorec</span>
+        </button>
+      </form>
+    </div>
   </div>
-</div>
+
+  <!-- MODAL: Desain Banner -->
+  <div class="modal-overlay" id="bannerModal" aria-hidden="true">
+    <div class="modal" id="bannerModalContent" role="dialog" aria-modal="true" aria-labelledby="bannerModalTitle" tabindex="0">
+      <button class="modal-close" id="modalBannerClose" aria-label="Tutup">&times;</button>
+      <h2 id="bannerModalTitle" class="modal-title">Formulir Desain Banner</h2>
+
+      <form class="order-form" id="orderBannerForm">
+        <!-- Input: Deskripsikan proyek atau desain anda secara singkat -->
+        <div class="field">
+          <label class="input-label" for="bannerDesc">Deskripsikan proyek atau desain anda secara singkat</label>
+          <textarea id="bannerDesc" name="bannerDesc" rows="3" placeholder="Deskripsikan kebutuhan banner Anda..." required></textarea>
+        </div>
+
+        <!-- Input: Referensi menggunakan link (jika ada) -->
+        <div class="field">
+          <label class="input-label" for="bannerRef">Referensi menggunakan link (jika ada)</label>
+          <input type="text" id="bannerRef" name="bannerRef" placeholder="https://..." />
+        </div>
+
+        <!-- Tombol Kirim Ke WA Dazorec berwarna hijau transparan dengan logo WA -->
+        <button type="submit" class="btn-wa-order">
+          <svg class="wa-icon2" viewBox="0 0 24 24" width="44" height="44" fill="currentColor">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span>Kirim Ke WA Dazorec</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Desain Merchandise -->
+  <div class="modal-overlay" id="merchandiseModal" aria-hidden="true">
+    <div class="modal" id="merchandiseModalContent" role="dialog" aria-modal="true" aria-labelledby="merchandiseModalTitle" tabindex="0">
+      <button class="modal-close" id="modalMerchandiseClose" aria-label="Tutup">&times;</button>
+      <h2 id="merchandiseModalTitle" class="modal-title">Formulir Desain Merchandise</h2>
+
+      <form class="order-form" id="orderMerchandiseForm">
+        <!-- Input: Deskripsikan proyek atau desain anda secara singkat -->
+        <div class="field">
+          <label class="input-label" for="merchandiseDesc">Deskripsikan proyek atau desain anda secara singkat</label>
+          <textarea id="merchandiseDesc" name="merchandiseDesc" rows="3" placeholder="Deskripsikan kebutuhan merchandise Anda..." required></textarea>
+        </div>
+
+        <!-- Input: Referensi menggunakan link (jika ada) -->
+        <div class="field">
+          <label class="input-label" for="merchandiseRef">Referensi menggunakan link (jika ada)</label>
+          <input type="text" id="merchandiseRef" name="merchandiseRef" placeholder="https://..." />
+        </div>
+
+        <!-- Tombol Kirim Ke WA Dazorec berwarna hijau transparan dengan logo WA -->
+        <button type="submit" class="btn-wa-order">
+          <svg class="wa-icon2" viewBox="0 0 24 24" width="44" height="44" fill="currentColor">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span>Kirim Ke WA Dazorec</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Elemen Notifikasi Toast -->
+  <div class="toast" id="toast" aria-hidden="true">Layanan ini akan segera tersedia</div>
 
   <script src="script.js"></script>
 </body>
 </html>
-
-
